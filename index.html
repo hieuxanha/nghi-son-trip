@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nghi Sơn Beach Itinerary | 24 - 26/7</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Link Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Floating Theme Selector & Trip Time Simulation -->
+        <header class="app-header">
+            <div class="header-logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M12 11v6"></path><path d="M9 14h6"></path></svg>
+                <span>Nghi Son Voyage</span>
+            </div>
+            <div class="header-controls">
+                <div class="simulator-badge" id="simulatorBadge">
+                    <span class="pulse-dot"></span>
+                    <span id="simulatorStatus">Chế độ thực tế</span>
+                </div>
+                <button id="themeToggleBtn" class="control-btn" title="Chuyển chế độ sáng/tối">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Banner Section -->
+        <section class="hero-banner">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Summer Getaway 2026</span>
+                <h1 class="hero-title">Vi vu biển Nghi Sơn</h1>
+                <p class="hero-subtitle">Hành trình trải nghiệm & kết nối • 24/07/2026 - 26/07/2026</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Ngày</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2</span>
+                        <span class="stat-label">Đêm</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">~200km</span>
+                        <span class="stat-label">Hà Nội - Thanh Hóa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <main class="main-content">
+            <!-- Left Panel: Interactive Timeline -->
+            <section class="timeline-section card-glass">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <h2 class="section-title">Lịch trình chi tiết</h2>
+                        <p class="section-desc">Theo dõi các hoạt động theo mốc thời gian</p>
+                    </div>
+                    
+                    <!-- Days Tabs -->
+                    <div class="tabs-container">
+                        <button class="tab-btn active" data-day="1">
+                            <span class="tab-day">Ngày 01</span>
+                            <span class="tab-date">T6 - 24/07</span>
+                        </button>
+                        <button class="tab-btn" data-day="2">
+                            <span class="tab-day">Ngày 02</span>
+                            <span class="tab-date">T7 - 25/07</span>
+                        </button>
+                        <button class="tab-btn" data-day="3">
+                            <span class="tab-day">Ngày 03</span>
+                            <span class="tab-date">CN - 26/07</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation bar -->
+                <div class="simulation-bar">
+                    <span class="sim-title">Trình mô phỏng giờ giấc du lịch:</span>
+                    <div class="sim-controls">
+                        <input type="range" id="simTimeSlider" min="0" max="1439" value="480">
+                        <div class="sim-time-display">
+                            Giờ giả định: <strong id="simTimeLabel">08:00</strong>
+                        </div>
+                        <button id="resetSimBtn" class="btn-secondary small">Hiện tại</button>
+                    </div>
+                </div>
+
+                <!-- Day 1 Timeline -->
+                <div class="timeline-container active" id="day-1-timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item" data-start="06:00" data-end="06:30">
+                        <div class="timeline-time">
+                            <span class="time-start">06:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">06:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-transport">Di chuyển</span>
+                                <span class="activity-icon">🚌</span>
+                            </div>
+                            <h3 class="activity-title">Tập trung, xuất phát từ Hà Nội</h3>
+                            <p class="activity-desc">Mọi người tập trung đầy đủ tại điểm hẹn đã thống nhất, sắp xếp hành lý lên xe và bắt đầu khởi hành đi Nghi Sơn, Thanh Hóa. Nên ăn sáng nhẹ trước khi lên xe.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="09:30" data-end="10:00">
+                        <div class="timeline-time">
+                            <span class="time-start">09:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">10:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-checkin">Nhận phòng</span>
+                                <span class="activity-icon">🔑</span>
+                            </div>
+                            <h3 class="activity-title">Tới nơi, nhận phòng & cất đồ</h3>
+                            <p class="activity-desc">Xe đến khách sạn tại Nghi Sơn. Cả đoàn tiến hành làm thủ tục check-in nhận phòng (nếu phòng trống) hoặc gửi đồ tại quầy lễ tân để nghỉ ngơi.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="10:00" data-end="11:30">
+                        <div class="timeline-time">
+                            <span class="time-start">10:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">11:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-chill">Nghỉ ngơi</span>
+                                <span class="activity-icon">🌊</span>
+                            </div>
+                            <h3 class="activity-title">Nghỉ ngơi, tắm biển nhẹ</h3>
+                            <p class="activity-desc">Thư giãn sau chuyến xe dài, đi dạo quanh khuôn viên khách sạn hoặc ra bờ cát cảm nhận không khí biển và tắm biển nhẹ nhàng.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="11:30" data-end="13:00">
+                        <div class="timeline-time">
+                            <span class="time-start">11:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">13:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-food">Ăn uống</span>
+                                <span class="activity-icon">🦀</span>
+                            </div>
+                            <h3 class="activity-title">Ăn trưa hải sản</h3>
+                            <p class="activity-desc">Thưởng thức bữa trưa đầu tiên tại vùng biển với các món hải sản tươi ngon như ghẹ hấp, mực nhảy, tôm nướng tại nhà hàng địa phương.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="13:00" data-end="15:00">
+                        <div class="timeline-time">
+                            <span class="time-start">13:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">15:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-sleep">Nghỉ ngơi</span>
+                                <span class="activity-icon">😴</span>
+                            </div>
+                            <h3 class="activity-title">Nghỉ trưa</h3>
+                            <p class="activity-desc">Về phòng nghỉ ngơi, nạp năng lượng chuẩn bị cho các hoạt động bùng nổ vào buổi chiều và tối.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="15:00" data-end="18:00">
+                        <div class="timeline-time">
+                            <span class="time-start">15:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">18:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-beach">Hoạt động biển</span>
+                                <span class="activity-icon">📸</span>
+                            </div>
+                            <h3 class="activity-title">Tắm biển buổi chiều, chụp ảnh check-in</h3>
+                            <p class="activity-desc">Thời điểm nắng nhẹ, thích hợp nhất để tắm biển, thả dáng chụp ảnh nhóm cùng hoàng hôn Nghi Sơn cực chill. Mọi người chuẩn bị outfit biển thật rực rỡ nhé.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="18:00" data-end="19:00">
+                        <div class="timeline-time">
+                            <span class="time-start">18:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">19:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-chill">Chuẩn bị</span>
+                                <span class="activity-icon">🚿</span>
+                            </div>
+                            <h3 class="activity-title">Tắm rửa, chuẩn bị lên đồ</h3>
+                            <p class="activity-desc">Về phòng tắm tráng nước ngọt, thay trang phục chuẩn bị cho bữa tiệc BBQ hải sản tối hoành tráng.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="19:00" data-end="22:00">
+                        <div class="timeline-time">
+                            <span class="time-start">19:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">22:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-gala">Gala Dinner</span>
+                                <span class="activity-icon">🔥</span>
+                            </div>
+                            <h3 class="activity-title">BBQ hải sản, đốt lửa trại & hát hò</h3>
+                            <p class="activity-desc">Tiệc nướng BBQ ngay sát biển. Đốt lửa trại bập bùng, cùng chơi mini-games, hát hò giao lưu và kết nối các thành viên trong đoàn.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="22:00" data-end="24:00">
+                        <div class="timeline-time">
+                            <span class="time-start">22:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-sleep">Nghỉ ngơi</span>
+                                <span class="activity-icon">💤</span>
+                            </div>
+                            <h3 class="activity-title">Về phòng nghỉ ngơi</h3>
+                            <p class="activity-desc">Kết thúc ngày đầu tiên, mọi người về phòng ngủ sớm để chuẩn bị đón bình minh đẹp nhất vào sáng mai.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 Timeline -->
+                <div class="timeline-container" id="day-2-timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item" data-start="05:30" data-end="06:30">
+                        <div class="timeline-time">
+                            <span class="time-start">05:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">06:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-chill">Bình minh</span>
+                                <span class="activity-icon">🌅</span>
+                            </div>
+                            <h3 class="activity-title">Tắm biển sớm, ngắm bình minh & chụp ảnh</h3>
+                            <p class="activity-desc">Thức dậy sớm đón những tia nắng đầu tiên trên biển Nghi Sơn. Tắm biển buổi sáng cực kỳ tốt cho sức khỏe và sở hữu những shot hình đón bình minh ảo diệu.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="06:30" data-end="07:30">
+                        <div class="timeline-time">
+                            <span class="time-start">06:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">07:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-food">Ăn sáng</span>
+                                <span class="activity-icon">🥣</span>
+                            </div>
+                            <h3 class="activity-title">Ăn sáng</h3>
+                            <p class="activity-desc">Ăn sáng buffet tại khách sạn hoặc thưởng thức bún hải sản, cháo lươn nóng hổi chuẩn vị Thanh Hóa.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="07:30" data-end="10:30">
+                        <div class="timeline-time">
+                            <span class="time-start">07:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">10:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-beach">Team Building</span>
+                                <span class="activity-icon">🏐</span>
+                            </div>
+                            <h3 class="activity-title">Chơi trò chơi tập thể bãi biển</h3>
+                            <p class="activity-desc">Tổ chức các trò chơi gắn kết đồng đội: bóng chuyền bãi biển, kéo co, nhảy bao bố... cười thả ga cùng những hình phạt lầy lội.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="10:30" data-end="11:30">
+                        <div class="timeline-time">
+                            <span class="time-start">10:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">11:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-chill">Nghỉ ngơi</span>
+                                <span class="activity-icon">🥤</span>
+                            </div>
+                            <h3 class="activity-title">Nghỉ ngơi thư giãn</h3>
+                            <p class="activity-desc">Uống nước dừa dưới rặng dừa mát mẻ, ngồi tán gẫu hồi sức sau các hoạt động thể thao mệt lả.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="11:30" data-end="13:00">
+                        <div class="timeline-time">
+                            <span class="time-start">11:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">13:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-food">Ăn uống</span>
+                                <span class="activity-icon">🍤</span>
+                            </div>
+                            <h3 class="activity-title">Ăn trưa hải sản</h3>
+                            <p class="activity-desc">Bữa trưa tưng bừng với lẩu hải sản cua ghẹ, ốc móng tay xào bơ tỏi, mực hấp gừng sả siêu tươi ngọt.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="13:00" data-end="15:00">
+                        <div class="timeline-time">
+                            <span class="time-start">13:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">15:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-sleep">Nghỉ trưa</span>
+                                <span class="activity-icon">😴</span>
+                            </div>
+                            <h3 class="activity-title">Nghỉ trưa</h3>
+                            <p class="activity-desc">Nghỉ ngơi tại phòng để hồi phục sức khỏe cho chuỗi sự kiện đặc sắc chiều tối.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="15:00" data-end="17:00">
+                        <div class="timeline-time">
+                            <span class="time-start">15:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">17:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-sport">Vui chơi tự do</span>
+                                <span class="activity-icon">🛥️</span>
+                            </div>
+                            <h3 class="activity-title">Cano/dù lượn hoặc ghé chợ hải sản</h3>
+                            <p class="activity-desc">Trải nghiệm cano siêu tốc hoặc dù lượn đầy phẩn khích (nếu book được). Hoặc di chuyển đến chợ hải sản Nghi Sơn để xem cảnh tàu bè cập bến và mua đồ lưu niệm.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="17:00" data-end="19:00">
+                        <div class="timeline-time">
+                            <span class="time-start">17:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">19:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-beach">Tự do</span>
+                                <span class="activity-icon">🏊</span>
+                            </div>
+                            <h3 class="activity-title">Tắm biển chiều tự do</h3>
+                            <p class="activity-desc">Tắm mát, ngắm nhìn hoàng hôn bao trùm biển cả, cùng lưu lại những khoảnh khắc đẹp ngày thứ 2.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="19:00" data-end="23:00">
+                        <div class="timeline-time">
+                            <span class="time-start">19:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">23:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-gala">Gala Party</span>
+                                <span class="activity-icon">🎤</span>
+                            </div>
+                            <h3 class="activity-title">Liên hoan chia tay & Karaoke ngoài trời</h3>
+                            <p class="activity-desc">Bữa tối thân mật kết hợp chương trình ca nhạc Karaoke ngoài trời quẩy tưng bừng. Vinh danh các "chiến thần" thắng mini-game chiều nay.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 Timeline -->
+                <div class="timeline-container" id="day-3-timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item" data-start="05:30" data-end="06:30">
+                        <div class="timeline-time">
+                            <span class="time-start">05:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">06:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-beach">Tắm biển</span>
+                                <span class="activity-icon">🌊</span>
+                            </div>
+                            <h3 class="activity-title">Tắm biển lần cuối</h3>
+                            <p class="activity-desc">Chào tạm biệt biển Nghi Sơn bằng một buổi ngâm mình trong dòng nước mát buổi sớm, cảm nhận làn gió mặn nồng vị biển.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="06:30" data-end="07:30">
+                        <div class="timeline-time">
+                            <span class="time-start">06:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">07:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-food">Ăn sáng</span>
+                                <span class="activity-icon">🍳</span>
+                            </div>
+                            <h3 class="activity-title">Ăn sáng</h3>
+                            <p class="activity-desc">Nạp năng lượng bằng bữa sáng cuối cùng tại khách sạn để chuẩn bị dọn dẹp hành lý hành trình quay về.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="07:30" data-end="09:00">
+                        <div class="timeline-time">
+                            <span class="time-start">07:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">09:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-checkin">Trả phòng</span>
+                                <span class="activity-icon">💼</span>
+                            </div>
+                            <h3 class="activity-title">Dọn đồ & Trả phòng</h3>
+                            <p class="activity-desc">Kiểm tra lại kỹ đồ đạc cá nhân trong phòng (sạc điện thoại, quần áo, ví tiền). Xuống sảnh làm thủ tục check-out trả phòng.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="09:00" data-end="11:00">
+                        <div class="timeline-time">
+                            <span class="time-start">09:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">11:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-sport">Mua sắm</span>
+                                <span class="activity-icon">🦑</span>
+                            </div>
+                            <h3 class="activity-title">Mua đặc sản mang về</h3>
+                            <p class="activity-desc">Ghé các cửa hàng uy tín mua hải sản khô (mực héo, cá chỉ vàng), nước mắm chắt Nghi Sơn nổi tiếng hoặc nem chua Thanh Hóa làm quà cho người thân.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="11:00" data-end="12:30">
+                        <div class="timeline-time">
+                            <span class="time-start">11:00</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">12:30</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-food">Ăn trưa</span>
+                                <span class="activity-icon">🥗</span>
+                            </div>
+                            <h3 class="activity-title">Ăn trưa</h3>
+                            <p class="activity-desc">Thưởng thức bữa trưa đơn giản, ngon miệng trước khi lên xe chạy đường dài trở lại Hà Nội.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="12:30" data-end="13:00">
+                        <div class="timeline-time">
+                            <span class="time-start">12:30</span>
+                            <span class="time-separator"></span>
+                            <span class="time-end">13:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-transport">Di chuyển</span>
+                                <span class="activity-icon">🚌</span>
+                            </div>
+                            <h3 class="activity-title">Lên xe xuất phát về Hà Nội</h3>
+                            <p class="activity-desc">Mọi người tập trung, ổn định vị trí trên xe. Tạm biệt biển Nghi Sơn hiền hòa và xuất phát đi theo hướng cao tốc về thủ đô.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-start="13:00" data-end="16:30">
+                        <div class="timeline-time">
+                            <span class="time-start">~16:00</span>
+                        </div>
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot"><span class="dot-inner"></span></div>
+                        </div>
+                        <div class="timeline-content-card">
+                            <div class="activity-header">
+                                <span class="activity-badge badge-checkin">Kết thúc</span>
+                                <span class="activity-icon">🏠</span>
+                            </div>
+                            <h3 class="activity-title">Về tới Hà Nội</h3>
+                            <p class="activity-desc">Xe đưa cả đoàn về điểm đón ban đầu tại Hà Nội an toàn. Chia tay và khép lại chuyến du lịch Nghi Sơn đầy ắp kỷ niệm!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Checklist & Packing, Tips, Weather Info -->
+            <aside class="sidebar-section">
+                <!-- Weather Widget -->
+                <div class="weather-widget card-glass">
+                    <h3 class="widget-title">Dự báo thời tiết Nghi Sơn</h3>
+                    <div class="weather-content">
+                        <div class="weather-main">
+                            <span class="weather-temp">31°C</span>
+                            <div class="weather-status">
+                                <span class="status-text">Nắng đẹp, mây nhẹ</span>
+                                <span class="wave-info">Sóng 0.5m • Êm 🌊</span>
+                            </div>
+                        </div>
+                        <div class="weather-stats-grid">
+                            <div class="weather-stat">
+                                <span class="w-label">Độ ẩm</span>
+                                <span class="w-value">74%</span>
+                            </div>
+                            <div class="weather-stat">
+                                <span class="w-label">Sức gió</span>
+                                <span class="w-value">12 km/h</span>
+                            </div>
+                            <div class="weather-stat">
+                                <span class="w-label">Chỉ số UV</span>
+                                <span class="w-value">8 (Cao)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Packing List -->
+                <div class="checklist-widget card-glass">
+                    <div class="checklist-header">
+                        <h3 class="widget-title">Danh sách chuẩn bị đồ</h3>
+                        <button id="resetChecklistBtn" class="link-btn">Reset</button>
+                    </div>
+                    <p class="checklist-desc">Tích chọn để ghi nhớ những thứ đã chuẩn bị</p>
+                    <ul class="checklist-items" id="checklistContainer">
+                        <!-- Items rendered via Javascript -->
+                    </ul>
+                    <div class="checklist-add-form">
+                        <input type="text" id="newChecklistItem" placeholder="Thêm vật dụng mới..." maxlength="30">
+                        <button id="addChecklistBtn" class="btn-primary small">+</button>
+                    </div>
+                </div>
+
+                <!-- Info Cards / Tips -->
+                <div class="tips-widget card-glass">
+                    <h3 class="widget-title">Cẩm nang Nghi Sơn</h3>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🍽️ Ăn uống đặc sản</span>
+                                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Nghi Sơn nổi tiếng với hải sản tươi rẻ. Các món nên ăn: Mực một nắng nướng, ngao hấp sả, nộm sứa, cá mú hấp, đặc biệt là tôm hùm Nghi Sơn (nếu đi đúng dịp giá hợp lý).</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🏖️ Điểm tham quan xung quanh</span>
+                                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Bãi biển Nghi Sơn thoai thoải cát trắng, sạch sẽ. Ngoài ra có thể check-in tại Bãi Đông (cực đẹp, cách Nghi Sơn khoảng 10km), Hải đăng Nghi Sơn hay Chùa Biện Sơn cổ kính.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>⚠️ Lưu ý chuẩn bị cá nhân</span>
+                                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Mang theo kem chống nắng SPF50+, kính râm, dép lê đi biển, túi chống nước cho điện thoại. Chuẩn bị một số thuốc cơ bản (thuốc cảm sốt, bông băng, thuốc say xe).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 Nghi Son Itinerary Travel Planner. Thiết kế cho kì nghỉ hè sôi động.</p>
+        </footer>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
